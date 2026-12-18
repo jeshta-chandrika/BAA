@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Mission ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+.page{
+ display:none;min-height:100vh;padding:35px 20px;
+ text-align:center;align-items:center;justify-content:center;
+ flex-direction:column;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at center,#351018,#080808 75%);
+}
+.page.active{display:flex;animation:enter .8s ease}
+@keyframes enter{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+h1{font-size:clamp(32px,7vw,55px);color:#ff3156;text-shadow:0 0 20px #ff003c}
+h2{color:#ffc45e}
+p{font-size:18px;line-height:1.7;max-width:600px}
+.small{font-size:13px;color:#aaa}
+.art{font-size:100px;margin:20px;filter:drop-shadow(0 0 18px #ff244f)}
+.car{animation:drive 2.5s infinite alternate}
+@keyframes drive{to{transform:translateX(35px)}}
+.food{animation:food 2s infinite alternate}
+@keyframes food{to{transform:rotate(-8deg) scale(1.08)}}
+.game{animation:game 1s infinite alternate}
+@keyframes game{to{transform:scale(1.1)}}
+button{
+ background:linear-gradient(120deg,#ff1744,#a00023);
+ border:1px solid #ff6685;color:white;
+ border-radius:30px;padding:15px 28px;
+ font-size:16px;margin:10px;cursor:pointer;
+ box-shadow:0 0 16px #c00035;
+}
+button:hover{transform:scale(1.08)}
+.card{
+ background:#ffffff0c;border:1px solid #ffffff30;
+ border-radius:20px;padding:20px;max-width:500px;width:100%;
+ box-shadow:0 0 25px #ff174422;
+}
+.line{width:80%;max-width:450px;border-top:2px dashed #ff3156;margin:20px}
+.progress{position:fixed;top:15px;left:10%;width:80%;height:5px;background:#444;border-radius:10px;z-index:10}
+.bar{height:100%;background:#ff3156;width:25%;transition:.5s;border-radius:10px}
+#final{display:none}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:float 5s linear forwards;z-index:5}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.glow{color:#fff;text-shadow:0 0 15px #ff3156}
+footer{
+ margin-top:45px;padding:25px 10px;width:100%;
+ border-top:1px solid #ff3156;
+ background:#ffffff08;
+}
+footer h1{font-size:36px}
+footer p{font-size:16px;color:#ffc1d0;margin:auto}
+</style>
+</head>
+
+<body>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<!-- PAGE 1: CARS -->
+<section class="page active" id="p1">
+ <p class="small">MISSION 01 • THE GARAGE</p>
+ <h2>🏁 WELCOME, CHAMPION 🏁</h2>
+ <div class="art car">🏎️</div>
+ <h1>Hey, Baa! ❤️</h1>
+ <div class="card">
+  <p>I know how much you love cars...</p>
+  <p>Fast cars, powerful engines, beautiful rides.</p>
+  <p>But today, your Bujja has one special journey planned for you. ❤️</p>
+ </div>
+ <div class="line"></div>
+ <h2>ARE YOU READY TO DRIVE?</h2>
+ <button onclick="go(2)">START THE ENGINE 🚘</button>
+</section>
+
+<!-- PAGE 2: BIRYANI -->
+<section class="page" id="p2">
+ <p class="small">MISSION 02 • FOOD ZONE</p>
+ <h2>🍗 SPECIAL FOOD DELIVERY 🍗</h2>
+ <div class="art food">🍛</div>
+ <h1>One Mutton Biryani Please!</h1>
+ <div class="card">
+  <h2>THE PERFECT COMBINATION</h2>
+  <p>Hot and spicy mutton biryani 🍗</p>
+  <p>Extra pieces of mutton 😋</p>
+  <p>Unlimited happiness ❤️</p>
+  <p>And one person to share it with...</p>
+  <h2>YOUR BUJJA! 🙈</h2>
+ </div>
+ <p>Baa, one day let's have our favourite biryani together. ❤️</p>
+ <button onclick="go(3)">NEXT LEVEL 🎮</button>
+</section>
+
+<!-- PAGE 3: FREE FIRE -->
+<section class="page" id="p3">
+ <p class="small">MISSION 03 • BATTLEGROUND</p>
+ <h2>🎮 FREE FIRE ZONE 🎮</h2>
+ <div class="art game">🔫🎯</div>
+ <h1>BOOYAH! 🏆</h1>
+ <div class="card">
+  <p>In Free Fire, you fight to survive.</p>
+  <p>In life, I just want us to stay together.</p>
+  <h2>YOU + ME = BEST TEAM ❤️</h2>
+  <p>Duos forever?</p>
+  <p>I'll be your permanent teammate, Baa. 🥹</p>
+  <h2>Your Bujja is always on your team! ❤️</h2>
+ </div>
+ <button onclick="go(4)">FINAL MISSION 💍</button>
+</section>
+
+<!-- PAGE 4: PROPOSAL -->
+<section class="page" id="p4">
+ <p class="small">FINAL MISSION • FOREVER</p>
+ <div class="art">🏎️🍗🎮💖</div>
+ <h1 class="glow">ONE LAST QUESTION...</h1>
+
+ <div class="card">
+  <p>You love cars...</p>
+  <p>You love mutton biryani...</p>
+  <p>You love Free Fire...</p>
+  <p>And your Bujja loves YOU. ❤️</p>
+
+  <div class="line"></div>
+
+  <h1>WILL YOU MARRY ME? 💍</h1>
+  <h2>Baa, will you choose your Bujja forever? 🥹</h2>
+
+  <button onclick="yes()">YES! ❤️</button>
+  <button id="no" onclick="nope()">NO 🙈</button>
+ </div>
+
+ <div id="final">
+  <h1>BOOYAHHH! ❤️🎉</h1>
+  <h2>MISSION COMPLETED!</h2>
+  <p>You just unlocked the forever level with your Bujja.</p>
+  <div class="art">💍👩‍❤️‍👨🏎️</div>
+  <h1>I LOVE YOU, BAA! ❤️</h1>
+  <p>Our next adventure: Cars, Biryani and Forever! 🥹</p>
+ </div>
+
+ <!-- SPECIAL FOOTER -->
+ <footer>
+  <h2>MADE WITH ALL MY LOVE ❤️</h2>
+  <h1>Baa ❤️ Bujja</h1>
+  <p>
+   You are my happiness, my favourite smile,
+   my peace and my forever person. ❤️
+  </p>
+  <p>
+   I don't want a perfect life.
+   I just want a beautiful life with you. 🥹
+  </p>
+  <div style="font-size:35px;margin-top:15px">
+   🏎️ 🍗 🎮 💍 ❤️
+  </div>
+  <p>Forever starts with us. ❤️</p>
+ </footer>
+</section>
+
+<script>
+let current=1;
+
+function go(n){
+ document.getElementById("p"+current).classList.remove("active");
+ current=n;
+ document.getElementById("p"+current).classList.add("active");
+ document.getElementById("bar").style.width=(n*25)+"%";
+ window.scrollTo(0,0);
+}
+
+function heart(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["❤️","💖","💕","✨","🏎️"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(18+Math.random()*25)+"px";
+ h.style.animationDuration=(3+Math.random()*3)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6500);
+}
+
+function yes(){
+ document.getElementById("final").style.display="block";
+ document.getElementById("no").style.display="none";
+ document.querySelector("#p4 .card").style.display="none";
+ for(let i=0;i<100;i++)setTimeout(heart,i*40);
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function nope(){
+ let b=document.getElementById("no");
+ b.style.position="relative";
+ b.style.left=(Math.random()*160-80)+"px";
+ b.style.top=(Math.random()*100-50)+"px";
+}
+
+setInterval(heart,1200);
+</script>
+
+</body>
+</html>
